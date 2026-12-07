@@ -1,0 +1,60 @@
+name: GlassEasel
+options:
+  bundleIdPrefix: com.glasseasel
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+packages:
+  GlassEaselProtocol:
+    path: Packages/GlassEaselProtocol
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    GLASSEASEL_BUNDLE_ID_PREFIX: com.glasseasel
+
+targets:
+  GlassEaselMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: MacHost/CGVirtualDisplayBridge
+      - path: MacHost/GlassEaselMacCore
+      - path: MacHost/GlassEaselMac
+    info:
+      path: MacHost/GlassEaselMac/Info.plist
+    dependencies:
+      - package: GlassEaselProtocol
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(GLASSEASEL_BUNDLE_ID_PREFIX).mac
+        PRODUCT_NAME: GlassEasel
+        SWIFT_OBJC_BRIDGING_HEADER: MacHost/CGVirtualDisplayBridge/include/CGVirtualDisplayBridge.h
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) ENABLE_VIRTUAL_DISPLAY
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+
+  GlassEaselPad:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: iPadApp/GlassEaselPad
+    info:
+      path: iPadApp/GlassEaselPad/Info.plist
+    dependencies:
+      - package: GlassEaselProtocol
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(GLASSEASEL_BUNDLE_ID_PREFIX).pad
+        PRODUCT_NAME: GlassEasel
+        TARGETED_DEVICE_FAMILY: "2"
+        SUPPORTS_MACCATALYST: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

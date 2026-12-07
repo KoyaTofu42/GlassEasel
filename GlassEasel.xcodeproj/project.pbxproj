@@ -1,0 +1,564 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000010000000000000001 /* CGVirtualDisplayBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000002 /* CGVirtualDisplayBridge.m */; };
+		B00000010000000000000002 /* PermissionChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000003 /* PermissionChecker.swift */; };
+		B00000010000000000000003 /* VirtualDisplayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000004 /* VirtualDisplayController.swift */; };
+		B00000010000000000000004 /* CaptureSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000005 /* CaptureSource.swift */; };
+		B00000010000000000000005 /* ScreenCaptureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000006 /* ScreenCaptureEngine.swift */; };
+		B00000010000000000000006 /* VideoEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000007 /* VideoEncoder.swift */; };
+		B00000010000000000000007 /* StylusInjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000008 /* StylusInjector.swift */; };
+		B00000010000000000000008 /* ShortcutInjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000009 /* ShortcutInjector.swift */; };
+		B00000010000000000000009 /* USBMuxClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000A /* USBMuxClient.swift */; };
+		B0000001000000000000000A /* BonjourTransportServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000B /* BonjourTransportServer.swift */; };
+		B0000001000000000000000B /* HostSessionServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000C /* HostSessionServer.swift */; };
+		B0000001000000000000000C /* HostSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000D /* HostSessionCoordinator.swift */; };
+		B0000001000000000000000D /* GlassEaselMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000E /* GlassEaselMacApp.swift */; };
+		B0000001000000000000000E /* HostViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000001000000000000000F /* HostViewModel.swift */; };
+		B0000001000000000000000F /* ControlPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000010 /* ControlPanelView.swift */; };
+		B00000010000000000000010 /* RegionSelectionOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000011 /* RegionSelectionOverlay.swift */; };
+		B00000010000000000000011 /* ExpressKeyEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000012 /* ExpressKeyEditorView.swift */; };
+		B00000010000000000000012 /* GlassEaselProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = D00000010000000000000001 /* GlassEaselProtocol */; };
+		B00000020000000000000001 /* GlassEaselPadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000001 /* GlassEaselPadApp.swift */; };
+		B00000020000000000000002 /* PadConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000002 /* PadConnectionManager.swift */; };
+		B00000020000000000000003 /* VideoDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000003 /* VideoDecoder.swift */; };
+		B00000020000000000000004 /* CanvasDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000004 /* CanvasDisplayView.swift */; };
+		B00000020000000000000005 /* PencilCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000005 /* PencilCaptureView.swift */; };
+		B00000020000000000000006 /* ConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000006 /* ConnectionView.swift */; };
+		B00000020000000000000007 /* GlassEaselWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000007 /* GlassEaselWorkspaceView.swift */; };
+		B00000020000000000000008 /* ExpressKeysSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000008 /* ExpressKeysSidebar.swift */; };
+		B00000020000000000000009 /* SettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000009 /* SettingsSheet.swift */; };
+		B0000002000000000000000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0000002000000000000000B /* Assets.xcassets */; };
+		B0000002000000000000000B /* GlassEaselProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = D00000010000000000000002 /* GlassEaselProtocol */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F00000000000000000000001 /* GlassEasel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassEasel.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000002 /* GlassEaselPad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassEaselPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000010000000000000001 /* CGVirtualDisplayBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CGVirtualDisplayBridge.h; sourceTree = "<group>"; };
+		F00000010000000000000002 /* CGVirtualDisplayBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CGVirtualDisplayBridge.m; sourceTree = "<group>"; };
+		F00000010000000000000003 /* PermissionChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionChecker.swift; sourceTree = "<group>"; };
+		F00000010000000000000004 /* VirtualDisplayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualDisplayController.swift; sourceTree = "<group>"; };
+		F00000010000000000000005 /* CaptureSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSource.swift; sourceTree = "<group>"; };
+		F00000010000000000000006 /* ScreenCaptureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureEngine.swift; sourceTree = "<group>"; };
+		F00000010000000000000007 /* VideoEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoEncoder.swift; sourceTree = "<group>"; };
+		F00000010000000000000008 /* StylusInjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StylusInjector.swift; sourceTree = "<group>"; };
+		F00000010000000000000009 /* ShortcutInjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutInjector.swift; sourceTree = "<group>"; };
+		F0000001000000000000000A /* USBMuxClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBMuxClient.swift; sourceTree = "<group>"; };
+		F0000001000000000000000B /* BonjourTransportServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourTransportServer.swift; sourceTree = "<group>"; };
+		F0000001000000000000000C /* HostSessionServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostSessionServer.swift; sourceTree = "<group>"; };
+		F0000001000000000000000D /* HostSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostSessionCoordinator.swift; sourceTree = "<group>"; };
+		F0000001000000000000000E /* GlassEaselMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassEaselMacApp.swift; sourceTree = "<group>"; };
+		F0000001000000000000000F /* HostViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostViewModel.swift; sourceTree = "<group>"; };
+		F00000010000000000000010 /* ControlPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanelView.swift; sourceTree = "<group>"; };
+		F00000010000000000000011 /* RegionSelectionOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionSelectionOverlay.swift; sourceTree = "<group>"; };
+		F00000010000000000000012 /* ExpressKeyEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpressKeyEditorView.swift; sourceTree = "<group>"; };
+		F00000010000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00000020000000000000001 /* GlassEaselPadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassEaselPadApp.swift; sourceTree = "<group>"; };
+		F00000020000000000000002 /* PadConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadConnectionManager.swift; sourceTree = "<group>"; };
+		F00000020000000000000003 /* VideoDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDecoder.swift; sourceTree = "<group>"; };
+		F00000020000000000000004 /* CanvasDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasDisplayView.swift; sourceTree = "<group>"; };
+		F00000020000000000000005 /* PencilCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilCaptureView.swift; sourceTree = "<group>"; };
+		F00000020000000000000006 /* ConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionView.swift; sourceTree = "<group>"; };
+		F00000020000000000000007 /* GlassEaselWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassEaselWorkspaceView.swift; sourceTree = "<group>"; };
+		F00000020000000000000008 /* ExpressKeysSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpressKeysSidebar.swift; sourceTree = "<group>"; };
+		F00000020000000000000009 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
+		F0000002000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F0000002000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000010000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000010000000000000012 /* GlassEaselProtocol in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000020000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000002000000000000000B /* GlassEaselProtocol in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G00000010000000000000001 /* MacHost */,
+				G00000020000000000000001 /* iPadApp */,
+				G00000000000000000000002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G00000000000000000000002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000001 /* GlassEasel.app */,
+				F00000000000000000000002 /* GlassEaselPad.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000001 /* MacHost */ = {
+			isa = PBXGroup;
+			children = (
+				G00000010000000000000002 /* CGVirtualDisplayBridge */,
+				G00000010000000000000004 /* GlassEaselMacCore */,
+				G0000001000000000000000B /* GlassEaselMac */,
+			);
+			path = MacHost;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000002 /* CGVirtualDisplayBridge */ = {
+			isa = PBXGroup;
+			children = (
+				G00000010000000000000003 /* include */,
+				F00000010000000000000002 /* CGVirtualDisplayBridge.m */,
+			);
+			path = CGVirtualDisplayBridge;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000003 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000001 /* CGVirtualDisplayBridge.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000004 /* GlassEaselMacCore */ = {
+			isa = PBXGroup;
+			children = (
+				G00000010000000000000005 /* Permissions */,
+				G00000010000000000000006 /* Display */,
+				G00000010000000000000007 /* Video */,
+				G00000010000000000000008 /* Input */,
+				G00000010000000000000009 /* Transport */,
+				G0000001000000000000000A /* Session */,
+			);
+			path = GlassEaselMacCore;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000005 /* Permissions */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000003 /* PermissionChecker.swift */,
+			);
+			path = Permissions;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000006 /* Display */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000004 /* VirtualDisplayController.swift */,
+				F00000010000000000000005 /* CaptureSource.swift */,
+				F00000010000000000000006 /* ScreenCaptureEngine.swift */,
+			);
+			path = Display;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000007 /* Video */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000007 /* VideoEncoder.swift */,
+			);
+			path = Video;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000008 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000008 /* StylusInjector.swift */,
+				F00000010000000000000009 /* ShortcutInjector.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		G00000010000000000000009 /* Transport */ = {
+			isa = PBXGroup;
+			children = (
+				F0000001000000000000000A /* USBMuxClient.swift */,
+				F0000001000000000000000B /* BonjourTransportServer.swift */,
+				F0000001000000000000000C /* HostSessionServer.swift */,
+			);
+			path = Transport;
+			sourceTree = "<group>";
+		};
+		G0000001000000000000000A /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				F0000001000000000000000D /* HostSessionCoordinator.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		G0000001000000000000000B /* GlassEaselMac */ = {
+			isa = PBXGroup;
+			children = (
+				F0000001000000000000000E /* GlassEaselMacApp.swift */,
+				F0000001000000000000000F /* HostViewModel.swift */,
+				F00000010000000000000010 /* ControlPanelView.swift */,
+				F00000010000000000000011 /* RegionSelectionOverlay.swift */,
+				F00000010000000000000012 /* ExpressKeyEditorView.swift */,
+				F00000010000000000000013 /* Info.plist */,
+			);
+			path = GlassEaselMac;
+			sourceTree = "<group>";
+		};
+		G00000020000000000000001 /* iPadApp */ = {
+			isa = PBXGroup;
+			children = (
+				G00000020000000000000002 /* GlassEaselPad */,
+			);
+			path = iPadApp;
+			sourceTree = "<group>";
+		};
+		G00000020000000000000002 /* GlassEaselPad */ = {
+			isa = PBXGroup;
+			children = (
+				F00000020000000000000001 /* GlassEaselPadApp.swift */,
+				F0000002000000000000000A /* Info.plist */,
+				F0000002000000000000000B /* Assets.xcassets */,
+				G00000020000000000000003 /* Transport */,
+				G00000020000000000000004 /* Video */,
+				G00000020000000000000005 /* Input */,
+				G00000020000000000000006 /* UI */,
+			);
+			path = GlassEaselPad;
+			sourceTree = "<group>";
+		};
+		G00000020000000000000003 /* Transport */ = {
+			isa = PBXGroup;
+			children = (
+				F00000020000000000000002 /* PadConnectionManager.swift */,
+			);
+			path = Transport;
+			sourceTree = "<group>";
+		};
+		G00000020000000000000004 /* Video */ = {
+			isa = PBXGroup;
+			children = (
+				F00000020000000000000003 /* VideoDecoder.swift */,
+				F00000020000000000000004 /* CanvasDisplayView.swift */,
+			);
+			path = Video;
+			sourceTree = "<group>";
+		};
+		G00000020000000000000005 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				F00000020000000000000005 /* PencilCaptureView.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		G00000020000000000000006 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				F00000020000000000000006 /* ConnectionView.swift */,
+				F00000020000000000000007 /* GlassEaselWorkspaceView.swift */,
+				F00000020000000000000008 /* ExpressKeysSidebar.swift */,
+				F00000020000000000000009 /* SettingsSheet.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T00000010000000000000001 /* GlassEaselMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000010000000000000001 /* Build configuration list for PBXNativeTarget "GlassEaselMac" */;
+			buildPhases = (
+				A00000010000000000000001 /* Sources */,
+				A00000010000000000000002 /* Frameworks */,
+				A00000010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlassEaselMac;
+			packageProductDependencies = (
+				D00000010000000000000001 /* GlassEaselProtocol */,
+			);
+			productName = GlassEasel;
+			productReference = F00000000000000000000001 /* GlassEasel.app */;
+			productType = "com.apple.product-type.application";
+		};
+		T00000020000000000000001 /* GlassEaselPad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000020000000000000001 /* Build configuration list for PBXNativeTarget "GlassEaselPad" */;
+			buildPhases = (
+				A00000020000000000000001 /* Sources */,
+				A00000020000000000000002 /* Frameworks */,
+				A00000020000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlassEaselPad;
+			packageProductDependencies = (
+				D00000010000000000000002 /* GlassEaselProtocol */,
+			);
+			productName = GlassEaselPad;
+			productReference = F00000000000000000000002 /* GlassEaselPad.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = C00000000000000000000001 /* Build configuration list for PBXProject "GlassEasel" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G00000000000000000000001;
+			packageReferences = (
+				R00000010000000000000001 /* XCLocalSwiftPackageReference "Packages/GlassEaselProtocol" */,
+			);
+			productRefGroup = G00000000000000000000002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T00000010000000000000001 /* GlassEaselMac */,
+				T00000020000000000000001 /* GlassEaselPad */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000020000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000002000000000000000A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000010000000000000001 /* CGVirtualDisplayBridge.m in Sources */,
+				B00000010000000000000002 /* PermissionChecker.swift in Sources */,
+				B00000010000000000000003 /* VirtualDisplayController.swift in Sources */,
+				B00000010000000000000004 /* CaptureSource.swift in Sources */,
+				B00000010000000000000005 /* ScreenCaptureEngine.swift in Sources */,
+				B00000010000000000000006 /* VideoEncoder.swift in Sources */,
+				B00000010000000000000007 /* StylusInjector.swift in Sources */,
+				B00000010000000000000008 /* ShortcutInjector.swift in Sources */,
+				B00000010000000000000009 /* USBMuxClient.swift in Sources */,
+				B0000001000000000000000A /* BonjourTransportServer.swift in Sources */,
+				B0000001000000000000000B /* HostSessionServer.swift in Sources */,
+				B0000001000000000000000C /* HostSessionCoordinator.swift in Sources */,
+				B0000001000000000000000D /* GlassEaselMacApp.swift in Sources */,
+				B0000001000000000000000E /* HostViewModel.swift in Sources */,
+				B0000001000000000000000F /* ControlPanelView.swift in Sources */,
+				B00000010000000000000010 /* RegionSelectionOverlay.swift in Sources */,
+				B00000010000000000000011 /* ExpressKeyEditorView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000020000000000000001 /* GlassEaselPadApp.swift in Sources */,
+				B00000020000000000000002 /* PadConnectionManager.swift in Sources */,
+				B00000020000000000000003 /* VideoDecoder.swift in Sources */,
+				B00000020000000000000004 /* CanvasDisplayView.swift in Sources */,
+				B00000020000000000000005 /* PencilCaptureView.swift in Sources */,
+				B00000020000000000000006 /* ConnectionView.swift in Sources */,
+				B00000020000000000000007 /* GlassEaselWorkspaceView.swift in Sources */,
+				B00000020000000000000008 /* ExpressKeysSidebar.swift in Sources */,
+				B00000020000000000000009 /* SettingsSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E00000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GLASSEASEL_BUNDLE_ID_PREFIX = com.glasseasel;
+				MARKETING_VERSION = 0.1.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		E00000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GLASSEASEL_BUNDLE_ID_PREFIX = com.glasseasel;
+				MARKETING_VERSION = 0.1.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		E00000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = MacHost/GlassEaselMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(GLASSEASEL_BUNDLE_ID_PREFIX).mac";
+				PRODUCT_NAME = GlassEasel;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG ENABLE_VIRTUAL_DISPLAY";
+				SWIFT_OBJC_BRIDGING_HEADER = MacHost/CGVirtualDisplayBridge/include/CGVirtualDisplayBridge.h;
+			};
+			name = Debug;
+		};
+		E00000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = MacHost/GlassEaselMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(GLASSEASEL_BUNDLE_ID_PREFIX).mac";
+				PRODUCT_NAME = GlassEasel;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "ENABLE_VIRTUAL_DISPLAY";
+				SWIFT_OBJC_BRIDGING_HEADER = MacHost/CGVirtualDisplayBridge/include/CGVirtualDisplayBridge.h;
+			};
+			name = Release;
+		};
+		E00000020000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = iPadApp/GlassEaselPad/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(GLASSEASEL_BUNDLE_ID_PREFIX).pad";
+				PRODUCT_NAME = GlassEaselPad;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		E00000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = iPadApp/GlassEaselPad/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(GLASSEASEL_BUNDLE_ID_PREFIX).pad";
+				PRODUCT_NAME = GlassEaselPad;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00000000000000000000001 /* Build configuration list for PBXProject "GlassEasel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E00000000000000000000001 /* Debug */,
+				E00000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000010000000000000001 /* Build configuration list for PBXNativeTarget "GlassEaselMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E00000010000000000000001 /* Debug */,
+				E00000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000020000000000000001 /* Build configuration list for PBXNativeTarget "GlassEaselPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E00000020000000000000001 /* Debug */,
+				E00000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		R00000010000000000000001 /* XCLocalSwiftPackageReference "Packages/GlassEaselProtocol" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/GlassEaselProtocol;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D00000010000000000000001 /* GlassEaselProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = R00000010000000000000001 /* XCLocalSwiftPackageReference "Packages/GlassEaselProtocol" */;
+			productName = GlassEaselProtocol;
+		};
+		D00000010000000000000002 /* GlassEaselProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = R00000010000000000000001 /* XCLocalSwiftPackageReference "Packages/GlassEaselProtocol" */;
+			productName = GlassEaselProtocol;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = P00000000000000000000001 /* Project object */;
+}
