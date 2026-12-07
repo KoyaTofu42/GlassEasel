@@ -1,0 +1,8 @@
+// Copy this file to LocalSigning.xcconfig (which is gitignored) and fill in
+// your Apple Developer Team ID and personal bundle identifier prefix before
+// building GlassEaselPad / GlassEaselMac for physical devices in Xcode.
+//
+// Free Apple IDs work for local 7-day device sideloading.
+
+DEVELOPMENT_TEAM =
+GLASSEASEL_BUNDLE_ID_PREFIX = com.example.glasseasel

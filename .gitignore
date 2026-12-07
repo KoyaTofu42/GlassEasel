@@ -1,0 +1,38 @@
+# SwiftPM & Xcode build outputs
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+*.app
+*.dSYM.zip
+*.dSYM
+
+# Xcode user state
+*.xcuserdata/
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+*.hmap
+
+# Local signing & credentials (never commit)
+LocalSigning.xcconfig
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.p12
+
+# macOS & Editor clutter
+.DS_Store
+.vscode/
+*.swp
+*~
