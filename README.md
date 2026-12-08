@@ -1,4 +1,8 @@
-# GlassEasel
+<p align="center">
+  <img src="docs/app-icon.png" alt="GlassEasel App Icon" width="160" height="160" />
+</p>
+
+<h1 align="center">GlassEasel</h1>
 
 **GlassEasel** is an open-source, native Swift **iPadOS + macOS pen display** built for digital illustration and photo editing on macOS — designed with **PhotoCraft** and other native macOS drawing tools in mind.
 

@@ -60,7 +60,7 @@ let package = Package(
                 "GlassEaselMacCore"
             ],
             path: "MacHost/GlassEaselMac",
-            exclude: ["Info.plist"],
+            exclude: ["Info.plist", "Assets.xcassets"],
             swiftSettings: [
                 .define("ENABLE_VIRTUAL_DISPLAY")
             ]
