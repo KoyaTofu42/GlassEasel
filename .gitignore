@@ -9,7 +9,7 @@ build/
 *.dSYM.zip
 *.dSYM
 
-# Xcode user state
+# Xcode user state & auto-generated workspace/schemes
 *.xcuserdata/
 xcuserdata/
 *.xccheckout
@@ -23,6 +23,8 @@ xcuserdata/
 *.perspectivev3
 !default.perspectivev3
 *.hmap
+GlassEasel.xcodeproj/project.xcworkspace/
+GlassEasel.xcodeproj/xcshareddata/
 
 # Local signing & credentials (never commit)
 LocalSigning.xcconfig

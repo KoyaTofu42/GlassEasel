@@ -1,0 +1,11 @@
+// Copyright 2026 GlassEasel Contributors
+// Licensed under the Apache License, Version 2.0
+//
+// Default signing settings for public builds.
+// Copy LocalSigning.xcconfig.example to LocalSigning.xcconfig (gitignored)
+// to override DEVELOPMENT_TEAM and GLASSEASEL_BUNDLE_ID_PREFIX locally.
+
+DEVELOPMENT_TEAM =
+GLASSEASEL_BUNDLE_ID_PREFIX = com.glasseasel
+
+#include? "LocalSigning.xcconfig"

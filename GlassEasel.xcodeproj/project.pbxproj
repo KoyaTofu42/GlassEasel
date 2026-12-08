@@ -41,6 +41,7 @@
 /* Begin PBXFileReference section */
 		F00000000000000000000001 /* GlassEasel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassEasel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F00000000000000000000002 /* GlassEaselPad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassEaselPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000003 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		F00000010000000000000001 /* CGVirtualDisplayBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CGVirtualDisplayBridge.h; sourceTree = "<group>"; };
 		F00000010000000000000002 /* CGVirtualDisplayBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CGVirtualDisplayBridge.m; sourceTree = "<group>"; };
 		F00000010000000000000003 /* PermissionChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionChecker.swift; sourceTree = "<group>"; };
@@ -96,6 +97,7 @@
 		G00000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				F00000000000000000000003 /* Signing.xcconfig */,
 				G00000010000000000000001 /* MacHost */,
 				G00000020000000000000001 /* iPadApp */,
 				G00000000000000000000002 /* Products */,
@@ -414,15 +416,14 @@
 /* Begin XCBuildConfiguration section */
 		E00000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F00000000000000000000003 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GLASSEASEL_BUNDLE_ID_PREFIX = com.glasseasel;
 				MARKETING_VERSION = 0.1.0;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -431,15 +432,14 @@
 		};
 		E00000000000000000000002 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F00000000000000000000003 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GLASSEASEL_BUNDLE_ID_PREFIX = com.glasseasel;
 				MARKETING_VERSION = 0.1.0;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
