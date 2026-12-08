@@ -23,6 +23,8 @@ public final class StylusInjector: @unchecked Sendable {
     private var inProximity: Bool = false
     private var activePointerType: StylusPointerType = .pen
     private var isTipDown: Bool = false
+    private var lastScreenPoint: CGPoint?
+    private var lastStrokeScreenPoint: CGPoint?
     private var lastClickPoint: CGPoint = .zero
     private var lastClickTimestamp: TimeInterval = 0
     private var clickCount: Int64 = 1
@@ -47,10 +49,11 @@ public final class StylusInjector: @unchecked Sendable {
 
         switch sample.phase {
         case .hoverExit:
+            let anchorPoint = lastStrokeScreenPoint ?? lastScreenPoint ?? screenPoint
             if isTipDown {
                 if let up = makeTabletMouseEvent(
                     type: .leftMouseUp,
-                    point: screenPoint,
+                    point: anchorPoint,
                     sample: sample,
                     buttons: 0,
                     clickState: clickCount,
@@ -59,9 +62,10 @@ public final class StylusInjector: @unchecked Sendable {
                     events.append(up)
                 }
                 isTipDown = false
+                lastStrokeScreenPoint = nil
             }
             if inProximity {
-                if let exit = makeProximityEvent(entering: false, pointerType: activePointerType, at: screenPoint) {
+                if let exit = makeProximityEvent(entering: false, pointerType: activePointerType, at: anchorPoint) {
                     events.append(exit)
                 }
                 inProximity = false
@@ -69,6 +73,8 @@ public final class StylusInjector: @unchecked Sendable {
             return events
 
         case .hover:
+            guard !isTipDown else { return [] }
+            lastScreenPoint = screenPoint
             appendProximityTransitionIfNeeded(for: sample.pointerType, at: screenPoint, into: &events)
             var hoverSample = sample
             hoverSample.pressure = 0
@@ -84,6 +90,8 @@ public final class StylusInjector: @unchecked Sendable {
             }
 
         case .began:
+            lastScreenPoint = screenPoint
+            lastStrokeScreenPoint = screenPoint
             appendProximityTransitionIfNeeded(for: sample.pointerType, at: screenPoint, into: &events)
             updateClickCount(at: screenPoint, now: now)
             isTipDown = true
@@ -99,6 +107,10 @@ public final class StylusInjector: @unchecked Sendable {
             }
 
         case .moved:
+            lastScreenPoint = screenPoint
+            if isTipDown {
+                lastStrokeScreenPoint = screenPoint
+            }
             appendProximityTransitionIfNeeded(for: sample.pointerType, at: screenPoint, into: &events)
             let eventType: CGEventType = isTipDown ? .leftMouseDragged : .mouseMoved
             let buttons: Int64 = isTipDown ? 1 : 0
@@ -115,11 +127,13 @@ public final class StylusInjector: @unchecked Sendable {
 
         case .ended, .cancelled:
             if isTipDown {
+                let liftPoint = lastStrokeScreenPoint ?? screenPoint
+                lastScreenPoint = liftPoint
                 var upSample = sample
                 upSample.pressure = 0
                 if let up = makeTabletMouseEvent(
                     type: .leftMouseUp,
-                    point: screenPoint,
+                    point: liftPoint,
                     sample: upSample,
                     buttons: 0,
                     clickState: clickCount,
@@ -128,6 +142,7 @@ public final class StylusInjector: @unchecked Sendable {
                     events.append(up)
                 }
                 isTipDown = false
+                lastStrokeScreenPoint = nil
             }
         }
 
@@ -294,8 +309,11 @@ public final class StylusInjector: @unchecked Sendable {
             }
             self.lock.unlock()
 
-            if shouldExit, let event = self.makeProximityEvent(entering: false, pointerType: pointer, at: point) {
-                event.post(tap: .cghidEventTap)
+            if shouldExit {
+                let livePoint = CGEvent(source: nil)?.location ?? point
+                if let event = self.makeProximityEvent(entering: false, pointerType: pointer, at: livePoint) {
+                    event.post(tap: .cghidEventTap)
+                }
             }
         }
         lock.lock()

@@ -267,7 +267,9 @@ public final class HostSessionCoordinator: @unchecked Sendable {
                     normalizedY: Double(sample.normalizedY),
                     targetScreenRect: targetRect
                 )
-                lastStylusScreenPoint = point
+                if sample.phase != .hoverExit {
+                    lastStylusScreenPoint = point
+                }
                 stylusInjector.inject(sample: sample, at: point, modifierFlags: activeModifiers)
             }
 

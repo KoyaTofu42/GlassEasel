@@ -111,4 +111,44 @@ struct StylusInjectorTests {
         #expect(enterNS?.isEnteringProximity == true)
         #expect(enterNS?.pointingDeviceType == .eraser)
     }
+
+    @Test("Anchors leftMouseUp to last stroke point, ignores mid-stroke hover, and prevents hoverExit(0, 0) warp")
+    func anchorsLiftAndPreventsHoverWarp() {
+        let injector = StylusInjector()
+        let downPt = CGPoint(x: 300, y: 250)
+        let dragPt = CGPoint(x: 340, y: 260)
+        let noisyEndPt = CGPoint(x: 390, y: 180)
+
+        _ = injector.buildEvents(
+            for: StylusSample(normalizedX: 0.3, normalizedY: 0.3, pressure: 0.5, phase: .began),
+            at: downPt
+        )
+        _ = injector.buildEvents(
+            for: StylusSample(normalizedX: 0.34, normalizedY: 0.31, pressure: 0.6, phase: .moved),
+            at: dragPt
+        )
+
+        // Hover while tip is down must emit zero events.
+        let racedHover = injector.buildEvents(
+            for: StylusSample(normalizedX: 0.5, normalizedY: 0.5, pressure: 0, phase: .hover),
+            at: CGPoint(x: 500, y: 500)
+        )
+        #expect(racedHover.isEmpty)
+
+        // Ended with displaced coordinate must still post leftMouseUp at last drag point (340, 260).
+        let upEvents = injector.buildEvents(
+            for: StylusSample(normalizedX: 0.39, normalizedY: 0.18, pressure: 0, phase: .ended),
+            at: noisyEndPt
+        )
+        #expect(upEvents.count == 1)
+        #expect(upEvents[0].location == dragPt)
+
+        // Subsequent hoverExit with (0, 0) must anchor proximity exit to last valid point (340, 260), not (0, 0).
+        let exitEvents = injector.buildEvents(
+            for: StylusSample(normalizedX: 0, normalizedY: 0, pressure: 0, phase: .hoverExit),
+            at: .zero
+        )
+        #expect(exitEvents.count == 1)
+        #expect(exitEvents[0].location == dragPt)
+    }
 }

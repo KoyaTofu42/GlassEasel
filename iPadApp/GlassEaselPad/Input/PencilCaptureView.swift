@@ -7,7 +7,8 @@ import UIKit
 
 /// Transparent Apple Pencil capture overlay sitting directly above `CanvasDisplayView`.
 /// Captures 240Hz coalesced Apple Pencil touches (strict palm rejection), Apple Pencil Hover,
-/// pressure, tilt, and Apple Pencil Pro barrel roll, plus a zero-lag local hover ring.
+/// pressure, tilt, and Apple Pencil Pro barrel roll, with lift-off tail stabilization
+/// and a zero-lag local hover ring.
 struct PencilCaptureView: UIViewRepresentable {
     let videoSize: CGSize
     let fitMode: StreamFitMode
@@ -51,6 +52,7 @@ final class PencilTouchOverlayView: UIView {
 
     private let hoverRingLayer = CAShapeLayer()
     private weak var activeTouch: UITouch?
+    private var stabilizer = StylusStrokeStabilizer()
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -65,6 +67,14 @@ final class PencilTouchOverlayView: UIView {
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil {
+            activeTouch = nil
+            stabilizer.reset()
+        }
     }
 
     func updateConfiguration(
@@ -89,42 +99,52 @@ final class PencilTouchOverlayView: UIView {
     // MARK: - Touch Handling (Strict Palm Rejection + 240Hz Coalesced Touches)
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let touch = selectStylusTouch(from: touches) else { return }
+        if let existing = activeTouch, existing.phase == .ended || existing.phase == .cancelled {
+            emitStrokeEnd(for: existing, phase: .cancelled)
+            activeTouch = nil
+        }
+        guard activeTouch == nil, let touch = selectStylusTouch(from: touches) else { return }
         activeTouch = touch
-        emitCoalesced(for: touch, event: event, phase: .began)
+        emitStrokeTouches(for: touch, event: event, phase: .began)
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = activeTouch, touches.contains(touch) else { return }
-        emitCoalesced(for: touch, event: event, phase: .moved)
+        emitStrokeTouches(for: touch, event: event, phase: .moved)
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = activeTouch, touches.contains(touch) else { return }
-        emitCoalesced(for: touch, event: event, phase: .ended)
+        emitStrokeEnd(for: touch, phase: .ended)
         activeTouch = nil
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = activeTouch, touches.contains(touch) else { return }
-        emitCoalesced(for: touch, event: event, phase: .cancelled)
+        emitStrokeEnd(for: touch, phase: .cancelled)
         activeTouch = nil
     }
 
     // MARK: - Apple Pencil Hover (M2+ iPad Pro & iPad Air)
 
     @objc private func handleHover(_ gesture: UIHoverGestureRecognizer) {
+        // Strictly ignore hover transitions while the Apple Pencil tip is touching the glass.
+        guard activeTouch == nil else { return }
+
         let point = gesture.location(in: self)
         let videoRect = currentVideoRect()
+        let nowUs = monotonicTimestampUs()
 
         switch gesture.state {
         case .began, .changed:
-            updateHoverRing(at: point, visible: showHoverRing && videoRect.contains(point))
             guard let norm = CoordinateMapper.viewPointToNormalized(
                 point: point,
                 videoRect: videoRect,
                 ignoreOutsideVideoRect: true
-            ) else { return }
+            ) else {
+                updateHoverRing(at: point, visible: false)
+                return
+            }
 
             let tilt = CoordinateMapper.pencilTiltToMacTilt(
                 altitudeAngle: Double(gesture.altitudeAngle),
@@ -135,7 +155,7 @@ final class PencilTouchOverlayView: UIView {
                 rotationDeg = Float(gesture.rollAngle * 180.0 / .pi)
             }
 
-            let sample = StylusSample(
+            let rawHover = StylusSample(
                 normalizedX: Float(norm.x),
                 normalizedY: Float(norm.y),
                 pressure: 0,
@@ -144,21 +164,28 @@ final class PencilTouchOverlayView: UIView {
                 rotation: rotationDeg,
                 phase: .hover,
                 pointerType: pointerType,
-                timestampUs: monotonicTimestampUs()
+                timestampUs: nowUs
             )
-            onStylusBatch?([sample])
+            let filtered = stabilizer.process(rawHover)
+            if !filtered.isEmpty {
+                updateHoverRing(at: point, visible: showHoverRing)
+                onStylusBatch?(filtered)
+            }
 
         case .ended, .cancelled:
             updateHoverRing(at: point, visible: false)
-            let exitSample = StylusSample(
+            let rawExit = StylusSample(
                 normalizedX: 0,
                 normalizedY: 0,
                 pressure: 0,
                 phase: .hoverExit,
                 pointerType: pointerType,
-                timestampUs: monotonicTimestampUs()
+                timestampUs: nowUs
             )
-            onStylusBatch?([exitSample])
+            let filtered = stabilizer.process(rawExit)
+            if !filtered.isEmpty {
+                onStylusBatch?(filtered)
+            }
 
         default:
             break
@@ -177,18 +204,18 @@ final class PencilTouchOverlayView: UIView {
         return nil
     }
 
-    private func emitCoalesced(for touch: UITouch, event: UIEvent?, phase: StylusPhase) {
+    private func emitStrokeTouches(for touch: UITouch, event: UIEvent?, phase: StylusPhase) {
         let coalesced = event?.coalescedTouches(for: touch) ?? [touch]
         let videoRect = currentVideoRect()
 
-        var samples: [StylusSample] = []
-        samples.reserveCapacity(coalesced.count)
+        var outgoing: [StylusSample] = []
+        outgoing.reserveCapacity(coalesced.count)
 
         let ignoreOutside = (phase == .began)
         for (index, item) in coalesced.enumerated() {
             let loc = item.preciseLocation(in: self)
             if index == coalesced.count - 1 {
-                updateHoverRing(at: loc, visible: showHoverRing && phase != .ended && phase != .cancelled)
+                updateHoverRing(at: loc, visible: showHoverRing)
             }
 
             guard let norm = CoordinateMapper.viewPointToNormalized(
@@ -200,9 +227,7 @@ final class PencilTouchOverlayView: UIView {
             }
 
             let pressure: Float
-            if phase == .ended || phase == .cancelled {
-                pressure = 0
-            } else if item.maximumPossibleForce > 0 {
+            if item.maximumPossibleForce > 0 {
                 pressure = Float(min(max(item.force / item.maximumPossibleForce, 0.0), 1.0))
             } else {
                 pressure = 0.5
@@ -218,16 +243,8 @@ final class PencilTouchOverlayView: UIView {
                 rotationDeg = Float(item.rollAngle * 180.0 / .pi)
             }
 
-            let samplePhase: StylusPhase
-            if phase == .began && index > 0 {
-                samplePhase = .moved
-            } else if (phase == .ended || phase == .cancelled) && index < coalesced.count - 1 {
-                samplePhase = .moved
-            } else {
-                samplePhase = phase
-            }
-
-            samples.append(StylusSample(
+            let samplePhase: StylusPhase = (phase == .began && index > 0) ? .moved : phase
+            let raw = StylusSample(
                 normalizedX: Float(norm.x),
                 normalizedY: Float(norm.y),
                 pressure: pressure,
@@ -237,11 +254,41 @@ final class PencilTouchOverlayView: UIView {
                 phase: samplePhase,
                 pointerType: pointerType,
                 timestampUs: UInt64(item.timestamp * 1_000_000.0)
-            ))
+            )
+            outgoing.append(contentsOf: stabilizer.process(raw))
         }
 
-        if !samples.isEmpty {
-            onStylusBatch?(samples)
+        if !outgoing.isEmpty {
+            onStylusBatch?(outgoing)
+        }
+    }
+
+    /// Finalizes a stroke on `touchesEnded` / `touchesCancelled` WITHOUT turning break-contact
+    /// coalesced peel-off samples into extra `.moved` drags. The stabilizer trims any final lift-off
+    /// jitter and anchors the `.ended` event at the exact last valid committed stroke coordinate.
+    private func emitStrokeEnd(for touch: UITouch, phase: StylusPhase) {
+        let loc = touch.preciseLocation(in: self)
+        updateHoverRing(at: loc, visible: false)
+
+        let videoRect = currentVideoRect()
+        let fallbackNorm = CoordinateMapper.viewPointToNormalized(
+            point: loc,
+            videoRect: videoRect,
+            ignoreOutsideVideoRect: false
+        ) ?? CGPoint(x: 0.5, y: 0.5)
+
+        let rawEnd = StylusSample(
+            normalizedX: Float(fallbackNorm.x),
+            normalizedY: Float(fallbackNorm.y),
+            pressure: 0,
+            phase: phase,
+            pointerType: pointerType,
+            timestampUs: UInt64(touch.timestamp * 1_000_000.0)
+        )
+
+        let outgoing = stabilizer.process(rawEnd)
+        if !outgoing.isEmpty {
+            onStylusBatch?(outgoing)
         }
     }
 
