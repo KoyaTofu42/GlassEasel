@@ -2,7 +2,9 @@
 // Licensed under the Apache License, Version 2.0
 
 import AppKit
+#if canImport(GlassEaselMacCore)
 import GlassEaselMacCore
+#endif
 import SwiftUI
 
 @main

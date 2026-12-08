@@ -216,7 +216,7 @@ final class PadConnectionManager: ObservableObject {
         udpVideoListener = listener
     }
 
-    private func receiveUDPDatagrams(on connection: NWConnection) {
+    nonisolated private func receiveUDPDatagrams(on connection: NWConnection) {
         connection.receiveMessage { [weak self] data, _, _, error in
             guard let self else { return }
             if let data, !data.isEmpty {
@@ -289,7 +289,7 @@ final class PadConnectionManager: ObservableObject {
         conn.start(queue: ioQueue)
     }
 
-    private func receiveControlLoop(on conn: NWConnection) {
+    nonisolated private func receiveControlLoop(on conn: NWConnection) {
         conn.receive(minimumIncompleteLength: 1, maximumLength: 65_536) { [weak self] data, _, isComplete, error in
             guard let self else { return }
             if let data, !data.isEmpty {
@@ -314,7 +314,7 @@ final class PadConnectionManager: ObservableObject {
         }
     }
 
-    private func receiveUSBVideoLoop(on conn: NWConnection) {
+    nonisolated private func receiveUSBVideoLoop(on conn: NWConnection) {
         conn.receive(minimumIncompleteLength: 1, maximumLength: 262_144) { [weak self] data, _, isComplete, error in
             guard let self else { return }
             if let data, !data.isEmpty {

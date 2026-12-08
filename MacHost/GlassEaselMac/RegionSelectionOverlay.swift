@@ -3,7 +3,9 @@
 
 import AppKit
 import CoreGraphics
+#if canImport(GlassEaselMacCore)
 import GlassEaselMacCore
+#endif
 
 /// Launches a translucent fullscreen overlay on the active display so the user can drag a custom capture region.
 @MainActor

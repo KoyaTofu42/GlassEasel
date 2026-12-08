@@ -70,7 +70,7 @@ final class VideoDecoder: ObservableObject {
 
     private static func createFormatDescription(from config: VideoCodecConfig) -> CMVideoFormatDescription? {
         let count = config.parameterSets.count
-        var sizes: [Int] = config.parameterSets.map { $0.count }
+        let sizes: [Int] = config.parameterSets.map { $0.count }
         var unmanagedBuffers: [UnsafeMutablePointer<UInt8>] = []
         unmanagedBuffers.reserveCapacity(count)
 
@@ -110,7 +110,6 @@ final class VideoDecoder: ObservableObject {
                         parameterSetPointers: basePtr,
                         parameterSetSizes: baseSizes,
                         nalUnitHeaderLength: 4,
-                        extensions: nil,
                         formatDescriptionOut: &formatDesc
                     )
                 }

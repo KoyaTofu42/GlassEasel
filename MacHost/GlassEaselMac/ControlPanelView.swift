@@ -1,7 +1,9 @@
 // Copyright 2026 GlassEasel Contributors
 // Licensed under the Apache License, Version 2.0
 
+#if canImport(GlassEaselMacCore)
 import GlassEaselMacCore
+#endif
 import GlassEaselProtocol
 import SwiftUI
 

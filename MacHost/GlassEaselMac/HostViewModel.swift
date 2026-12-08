@@ -3,7 +3,9 @@
 
 import AppKit
 import Foundation
+#if canImport(GlassEaselMacCore)
 import GlassEaselMacCore
+#endif
 import GlassEaselProtocol
 
 enum ControlTab: String, CaseIterable, Identifiable {
